@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support &amp; Help Desk</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a1628;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      width: 100%;
+      max-width: 560px;
+      padding: 2.5rem 2rem;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #0a1628;
+    }
+
+    .logo-icon {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .logo-icon svg {
+      width: 64px;
+      height: 64px;
+    }
+
+    .card-header .business-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0a1628;
+      opacity: 0.5;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-header .business-tagline {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #4f7ef8;
+      margin-bottom: 1rem;
+    }
+
+    .card-header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0a1628;
+    }
+
+    .card-header p {
+      margin-top: 0.4rem;
+      color: #4a5568;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0a1628;
+      margin-bottom: 0.4rem;
+    }
+
+    label span.required {
+      color: #c53030;
+      margin-left: 2px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #0a1628;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0a1628;
+      box-shadow: 0 0 0 3px rgba(10, 22, 40, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr; }
+      .card { padding: 1.8rem 1.2rem; }
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 1.5rem;
+      background: #0a1628;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: #162644; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { background: #a0aec0; cursor: not-allowed; }
+
+    .status {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .status.success {
+      display: block;
+      background: #f0fff4;
+      color: #276749;
+      border: 1px solid #9ae6b4;
+    }
+
+    .status.error {
+      display: block;
+      background: #fff5f5;
+      color: #c53030;
+      border: 1px solid #feb2b2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <div class="logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <!-- Monitor -->
+        <rect x="8" y="8" width="48" height="32" rx="4" fill="#0a1628"/>
+        <rect x="12" y="12" width="40" height="24" rx="2" fill="#ffffff"/>
+        <!-- Screen glare -->
+        <rect x="14" y="14" width="10" height="3" rx="1" fill="#e2e8f0" opacity="0.5"/>
+        <!-- Stand -->
+        <rect x="28" y="40" width="8" height="6" rx="1" fill="#0a1628"/>
+        <rect x="22" y="46" width="20" height="3" rx="1.5" fill="#0a1628"/>
+        <!-- Headset arc -->
+        <path d="M20 28 C20 20 44 20 44 28" stroke="#4f7ef8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Headset ears -->
+        <rect x="17" y="27" width="5" height="7" rx="2.5" fill="#4f7ef8"/>
+        <rect x="42" y="27" width="5" height="7" rx="2.5" fill="#4f7ef8"/>
+        <!-- Mic -->
+        <path d="M44 31 Q48 31 48 35" stroke="#4f7ef8" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="48" cy="36" r="1.5" fill="#4f7ef8"/>
+      </svg>
+    </div>
+    <p class="business-name">Lenny Martinez</p>
+    <p class="business-tagline">IT Support &amp; Help Desk</p>
+    <h1>Solicitud de Cotización</h1>
+    <p>Completa el formulario y te contactaremos pronto.</p>
+  </div>
+
+  <form id="quote-form" novalidate>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="nombre">Nombre completo <span class="required">*</span></label>
+        <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico <span class="required">*</span></label>
+        <input type="email" id="email" name="email" placeholder="juan@correo.com" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+1 809 000 0000" />
+      </div>
+      <div class="form-group">
+        <label for="servicio">Tipo de servicio <span class="required">*</span></label>
+        <select id="servicio" name="servicio" required>
+          <option value="">— Selecciona —</option>
+          <option>Mantenimiento de Equipos</option>
+          <option>Instalación de Sistemas de Vigilancia</option>
+          <option>Cableado de Red</option>
+          <option>Soporte Remoto</option>
+          <option>Contrato de Igualas</option>
+          <option>Consultoría</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción del proyecto <span class="required">*</span></label>
+      <textarea id="descripcion" name="descripcion" placeholder="Cuéntanos qué necesitas..." required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="presupuesto">Presupuesto estimado</label>
+      <select id="presupuesto" name="presupuesto">
+        <option value="">— Selecciona un rango —</option>
+        <option>Menos de $500</option>
+        <option>$500 – $1,000</option>
+        <option>$1,000 – $3,000</option>
+        <option>$3,000 – $5,000</option>
+        <option>Más de $5,000</option>
+        <option>A negociar</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn" id="submit-btn">Enviar solicitud</button>
+    <div class="status" id="status-msg"></div>
+
+  </form>
+</div>
+
+<script>
+  // ─── CONFIGURACIÓN EMAILJS ────────────────────────────────────────────────
+  // 1. Crea cuenta en https://www.emailjs.com (plan gratuito: 200 emails/mes)
+  // 2. Crea un Service (Gmail) → copia el Service ID
+  // 3. Crea un Template con estas variables: {{nombre}}, {{email}}, {{telefono}},
+  //    {{servicio}}, {{descripcion}}, {{presupuesto}} → copia el Template ID
+  // 4. Ve a Account → Public Key → cópiala aquí
+
+  const EMAILJS_PUBLIC_KEY  = 'X7oOVIef9Fp7CaaOd';
+  const EMAILJS_SERVICE_ID  = 'service_r0d63p5';
+  const EMAILJS_TEMPLATE_ID = 'template_er0yzy8';
+  // ─────────────────────────────────────────────────────────────────────────
+
+  const emailjsReady = EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY';
+  if (emailjsReady) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  document.getElementById('quote-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const form   = e.target;
+    const btn    = document.getElementById('submit-btn');
+    const status = document.getElementById('status-msg');
+
+    // Validación de campos requeridos
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(function (field) {
+      field.style.borderColor = '';
+      if (!field.value.trim()) {
+        field.style.borderColor = '#c53030';
+        valid = false;
+      }
+    });
+    if (!valid) {
+      status.textContent = 'Por favor completa todos los campos obligatorios.';
+      status.className = 'status error';
+      return;
+    }
+
+    if (!emailjsReady) {
+      status.textContent = 'EmailJS no está configurado. Agrega tus claves en el archivo.';
+      status.className = 'status error';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    status.className = 'status';
+    status.style.display = '';
+
+    const nombre      = form.nombre.value.trim();
+    const email       = form.email.value.trim();
+    const telefono    = form.telefono.value.trim() || 'No indicado';
+    const servicio    = form.servicio.value;
+    const descripcion = form.descripcion.value.trim();
+    const presupuesto = form.presupuesto.value || 'No indicado';
+
+    const params = {
+      nombre,
+      email,
+      reply_to: email,
+      message:
+        'Nombre: '      + nombre      + '\n' +
+        'Email: '       + email       + '\n' +
+        'Teléfono: '    + telefono    + '\n' +
+        'Servicio: '    + servicio    + '\n' +
+        'Descripción: ' + descripcion + '\n' +
+        'Presupuesto: ' + presupuesto,
+    };
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+      status.textContent = '¡Solicitud enviada! Te contactaremos pronto.';
+      status.className = 'status success';
+      form.reset();
+      required.forEach(function (f) { f.style.borderColor = ''; });
+    } catch (err) {
+      console.error(err);
+      const detail = err?.text || err?.message || JSON.stringify(err);
+      status.textContent = 'Error: ' + detail;
+      status.className = 'status error';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Enviar solicitud';
+    }
+  });
+</script>
+
+</body>
+</html>
